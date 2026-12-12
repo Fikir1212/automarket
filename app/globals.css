@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+body {
+  background-color: #f3f4f6; /* Light gray */
+  color: #171717; /* Dark text */
+}
