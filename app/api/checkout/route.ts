@@ -9,39 +9,36 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "You must be logged in to buy" }, { status: 401 });
     }
 
-    const { productId, quantity } = await req.json();
+    const { carId, quantity } = await req.json();
 
-    const product = await prisma.product.findUnique({
-      where: { id: productId },
+    const car = await prisma.car.findUnique({
+      where: { id: carId },
     });
 
-    if (!product) {
-      return NextResponse.json({ error: "Product not found" }, { status: 404 });
+    if (!car) {
+      return NextResponse.json({ error: "Car not found" }, { status: 404 });
     }
 
-    if (product.stock < quantity) {
-      return NextResponse.json({ error: "Not enough stock available" }, { status: 400 });
+    if (car.status !== "AVAILABLE") {
+      return NextResponse.json({ error: "This car is no longer available" }, { status: 400 });
     }
 
-    // The Transaction (All or nothing!)
     const order = await prisma.$transaction(async (tx) => {
-      // Step A: Deduct the stock
-      await tx.product.update({
-        where: { id: productId },
-        data: { stock: product.stock - quantity },
+      await tx.car.update({
+        where: { id: carId },
+        data: { status: "SOLD" },
       });
 
-      // Step B: Create the Order and OrderItem
       const newOrder = await tx.order.create({
         data: {
           customerId: user.id,
-          total: product.price * quantity,
+          total: car.price * quantity,
           status: "PAID",
           orderItems: {
             create: {
-              productId: product.id,
+              carId: car.id,
               quantity: quantity,
-              price: product.price,
+              price: car.price,
             }
           }
         }

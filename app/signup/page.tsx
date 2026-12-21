@@ -66,7 +66,7 @@ export default function SignupPage() {
           <button
             type="submit"
             disabled={loading}
-            className="bg-blue-600 text-white p-2 rounded hover:bg-blue-700 disabled:bg-gray-400"
+            className="bg-amber-500 text-neutral-950 font-bold p-2 rounded hover:bg-amber-400 disabled:bg-neutral-300"
           >
             {loading ? "Signing up..." : "Sign Up"}
           </button>

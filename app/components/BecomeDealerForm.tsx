@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-export default function BecomeVendorForm() {
+export default function BecomeDealerForm() {
   const [storeName, setStoreName] = useState("");
   const [description, setDescription] = useState("");
+  const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -18,11 +19,11 @@ export default function BecomeVendorForm() {
     const res = await fetch("/api/vendor", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ storeName, description }),
+      body: JSON.stringify({ storeName, description, phone }),
     });
 
     if (res.ok) {
-      router.refresh(); // Refresh the page to show the new vendor dashboard
+      router.refresh();
     } else {
       const data = await res.json();
       setError(data.error);
@@ -35,9 +36,17 @@ export default function BecomeVendorForm() {
       {error && <p className="text-red-500 text-sm">{error}</p>}
       <input
         type="text"
-        placeholder="Store Name"
+        placeholder="Dealership Name"
         value={storeName}
         onChange={(e) => setStoreName(e.target.value)}
+        required
+        className="border p-2 rounded text-black"
+      />
+      <input
+        type="text"
+        placeholder="Phone Number (e.g., +251 911 123 456)"
+        value={phone}
+        onChange={(e) => setPhone(e.target.value)}
         required
         className="border p-2 rounded text-black"
       />
@@ -50,9 +59,9 @@ export default function BecomeVendorForm() {
       <button
         type="submit"
         disabled={loading}
-        className="bg-green-600 text-white p-2 rounded hover:bg-green-700"
+        className="bg-amber-500 text-neutral-950 font-bold p-2 rounded hover:bg-amber-400"
       >
-        {loading ? "Creating..." : "Create Store"}
+        {loading ? "Creating..." : "Create Dealership"}
       </button>
     </form>
   );

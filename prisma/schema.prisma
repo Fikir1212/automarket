@@ -2,14 +2,15 @@ generator client {
   provider = "prisma-client-js"
 }
 
+
 datasource db {
   provider = "postgresql"
-  
 }
+
 
 enum Role {
   CUSTOMER
-  VENDOR
+  DEALER
   ADMIN
 }
 
@@ -20,32 +21,38 @@ model User {
   role          Role     @default(CUSTOMER)
   createdAt     DateTime @default(now())
   
-  vendor        Vendor?
+  dealer        Dealer?
   orders        Order[]
 }
 
-model Vendor {
+model Dealer {
   id          String   @id @default(cuid())
   userId      String   @unique
   storeName   String   @unique
   description String?
+   phone       String? 
   status      String   @default("PENDING")
   createdAt   DateTime @default(now())
 
   user        User     @relation(fields: [userId], references: [id])
-  products    Product[]
+  cars        Car[]
 }
 
-model Product {
+model Car {
   id          String   @id @default(cuid())
-  vendorId    String
-  name        String
+  dealerId    String
+  name        String   // e.g., "Toyota Corolla"
+  brand       String   // e.g., "Toyota"
+  model       String   // e.g., "Corolla"
+  year        Int      // e.g., 2020
+  mileage     Int      // e.g., 45000 (in km)
+  price       Int      // stored in cents
   description String?
-  price       Int      
-  stock       Int      @default(0)
+  images    String[]
+  status      String   @default("AVAILABLE")
   createdAt   DateTime @default(now())
 
-  vendor      Vendor   @relation(fields: [vendorId], references: [id])
+  dealer      Dealer   @relation(fields: [dealerId], references: [id])
   orderItems  OrderItem[]
 }
 
@@ -63,10 +70,10 @@ model Order {
 model OrderItem {
   id        String   @id @default(cuid())
   orderId   String
-  productId String
+  carId     String
   quantity  Int
   price     Int      
 
   order     Order    @relation(fields: [orderId], references: [id])
-  product   Product  @relation(fields: [productId], references: [id])
+  car       Car      @relation(fields: [carId], references: [id])
 }

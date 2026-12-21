@@ -63,7 +63,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="bg-green-600 text-white p-2 rounded hover:bg-green-700 disabled:bg-gray-400"
+            className="bg-amber-500 text-neutral-950 font-bold p-2 rounded hover:bg-amber-400 disabled:bg-neutral-300"
           >
             {loading ? "Logging in..." : "Log In"}
           </button>

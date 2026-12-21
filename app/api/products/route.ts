@@ -5,33 +5,33 @@ import { prisma } from "@/lib/prisma";
 export async function POST(req: Request) {
   try {
     const user = await getCurrentUser();
-    if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    // Find the vendor profile for this user
-    const vendor = await prisma.vendor.findUnique({
+    const dealer = await prisma.dealer.findUnique({
       where: { userId: user.id },
     });
 
-    if (!vendor) {
-      return NextResponse.json({ error: "You must be a vendor first" }, { status: 403 });
+    if (!dealer) {
+      return NextResponse.json({ error: "You must be a dealer first" }, { status: 403 });
     }
 
-    const { name, description, price, stock } = await req.json();
+    const { name, brand, model, year, mileage, price, description, images } = await req.json();
 
-    // Create the product in the database
-    const product = await prisma.product.create({
+    const car = await prisma.car.create({
       data: {
-        vendorId: vendor.id,
+        dealerId: dealer.id,
         name,
+        brand,
+        model,
+        year: Number(year),
+        mileage: Number(mileage),
+        price: Math.round(Number(price) * 100),
         description,
-        price: Math.round(Number(price) * 100), // Convert dollars to cents!
-        stock: Number(stock),
+        images: images || [],
       },
     });
 
-    return NextResponse.json({ message: "Product added!", product }, { status: 201 });
+    return NextResponse.json({ message: "Car added!", car }, { status: 201 });
   } catch (error) {
     console.error(error);
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });

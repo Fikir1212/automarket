@@ -4,18 +4,15 @@ import { redirect } from "next/navigation";
 
 export default async function OrdersPage() {
   const user = await getCurrentUser();
-  if (!user) {
-    redirect("/login");
-  }
+  if (!user) redirect("/login");
 
-  // Fetch all orders for this specific user, including the items and products
   const orders = await prisma.order.findMany({
     where: { customerId: user.id },
     include: {
       orderItems: {
         include: {
-          product: {
-            include: { vendor: true }
+          car: {
+            include: { dealer: true }
           }
         }
       }
@@ -25,10 +22,10 @@ export default async function OrdersPage() {
 
   return (
     <div className="p-8 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold mb-6 text-black">My Orders</h1>
+      <h1 className="text-3xl font-bold mb-6 text-slate-900">My Orders</h1>
 
       {orders.length === 0 ? (
-        <p className="text-gray-500">You haven't bought anything yet.</p>
+        <p className="text-slate-500">You haven't bought any cars yet.</p>
       ) : (
         <div className="flex flex-col gap-6">
           {orders.map((order) => (
@@ -48,8 +45,8 @@ export default async function OrdersPage() {
                 {order.orderItems.map((item) => (
                   <div key={item.id} className="flex justify-between items-center text-sm">
                     <div>
-                      <p className="font-semibold text-black">{item.product.name}</p>
-                      <p className="text-gray-500">Sold by: {item.product.vendor.storeName}</p>
+                      <p className="font-semibold text-black">{item.car.name}</p>
+                      <p className="text-gray-500">Sold by: {item.car.dealer.storeName}</p>
                     </div>
                     <div className="text-right">
                       <p className="text-gray-600">Qty: {item.quantity}</p>
