@@ -41,69 +41,46 @@ export default async function HomePage() {
             <p className="text-neutral-500 text-sm sm:text-lg">እስካሁን የተጨመሩ መኪኖች የሉም</p>
           </div>
         ) : (
-          <>
-            {/* MOBILE: Horizontal scroll */}
-            <div className="flex gap-4 overflow-x-auto pb-4 snap-x md:hidden">
-              {cars.map((car: any) => (
-                <div key={car.id} className="min-w-[260px] max-w-[260px] snap-start rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col bg-white shrink-0">
-                  {car.images?.[0] && (
-                    <img src={car.images[0]} alt={car.name} className="w-full h-40 object-cover" />
-                  )}
-                  <div className="p-4 flex-grow">
-                    <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded-full uppercase tracking-wider">
-                      {car.dealer.storeName}
-                    </span>
-                    <h3 className="text-base font-bold text-neutral-900 mt-2 mb-1">
-                      {car.name}
-                    </h3>
-                    <p className="text-neutral-500 text-xs">
-                      {car.year} · {car.mileage} ኪሜ
-                    </p>
-                  </div>
-                  <div className="px-4 py-3 bg-zinc-50 border-t border-neutral-100 flex justify-between items-center">
-                    <div>
-                      <p className="text-[10px] text-neutral-400 uppercase font-bold">ዋጋ</p>
-                      <p className="text-base font-bold text-neutral-900">{formatPrice(car.price)}</p>
-                    </div>
-                    <Link href={`/product/${car.id}`} className="bg-neutral-900 text-white px-3 py-1.5 rounded-lg text-xs font-medium">
-                      ይመልከቱ
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
+            {cars.map((car: any) => (
+              <div key={car.id} className="group rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col bg-white">
+                {car.images?.[0] && (
+                  <img
+                    src={car.images[0]}
+                    alt={car.name}
+                    className="w-full h-32 sm:h-48 object-cover"
+                  />
+                )}
 
-            {/* DESKTOP: Grid */}
-            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {cars.map((car: any) => (
-                <div key={car.id} className="group rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col bg-white">
-                  {car.images?.[0] && (
-                    <img src={car.images[0]} alt={car.name} className="w-full h-48 object-cover" />
-                  )}
-                  <div className="p-6 flex-grow">
-                    <span className="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded-full uppercase tracking-wider">
-                      {car.dealer.storeName}
-                    </span>
-                    <h3 className="text-lg font-bold text-neutral-900 mt-2 mb-1 group-hover:text-amber-600 transition-colors">
-                      {car.name}
-                    </h3>
-                    <p className="text-neutral-500 text-sm">
-                      {car.year} · {car.mileage} ኪሜ
+                <div className="p-3 sm:p-6 flex-grow">
+                  <span className="text-[9px] sm:text-xs font-bold text-amber-700 bg-amber-100 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full uppercase tracking-wider">
+                    {car.dealer.storeName}
+                  </span>
+                  <h3 className="text-sm sm:text-lg font-bold text-neutral-900 mt-1.5 sm:mt-2 mb-0.5 sm:mb-1 group-hover:text-amber-600 transition-colors leading-snug">
+                    {car.name}
+                  </h3>
+                  <p className="text-neutral-500 text-[10px] sm:text-sm">
+                    {car.year} · {car.mileage} ኪሜ
+                  </p>
+                </div>
+
+                <div className="px-3 sm:px-6 py-2.5 sm:py-4 bg-zinc-50 border-t border-neutral-100 flex justify-between items-center">
+                  <div>
+                    <p className="text-[9px] sm:text-xs text-neutral-400 uppercase font-bold">ዋጋ</p>
+                    <p className="text-xs sm:text-xl font-bold text-neutral-900">
+                      {formatPrice(car.price)}
                     </p>
                   </div>
-                  <div className="px-6 py-4 bg-zinc-50 border-t border-neutral-100 flex justify-between items-center">
-                    <div>
-                      <p className="text-xs text-neutral-400 uppercase font-bold">ዋጋ</p>
-                      <p className="text-xl font-bold text-neutral-900">{formatPrice(car.price)}</p>
-                    </div>
-                    <Link href={`/product/${car.id}`} className="bg-neutral-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-amber-500 hover:text-neutral-950 transition-colors">
-                      ይመልከቱ
-                    </Link>
-                  </div>
+                  <Link
+                    href={`/product/${car.id}`}
+                    className="bg-neutral-900 text-white px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[10px] sm:text-sm font-medium hover:bg-amber-500 hover:text-neutral-950 transition-colors"
+                  >
+                    ይመልከቱ
+                  </Link>
                 </div>
-              ))}
-            </div>
-          </>
+              </div>
+            ))}
+          </div>
         )}
       </div>
     </div>
