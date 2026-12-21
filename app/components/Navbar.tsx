@@ -16,9 +16,7 @@ export default async function Navbar() {
             {user ? (
               <>
                 <span className="text-xs text-neutral-400 hidden lg:block">{user.email}</span>
-                <Link href="/orders" className="text-xs sm:text-sm font-medium text-neutral-200 hover:text-amber-400 transition whitespace-nowrap">
-                  የእኔ ትዕዛዞች
-                </Link>
+                
                 <Link href="/dashboard" className="text-xs sm:text-sm font-medium text-neutral-200 hover:text-amber-400 transition whitespace-nowrap">
                   መኪና ሽጥ
                 </Link>
