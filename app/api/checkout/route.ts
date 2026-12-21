@@ -9,7 +9,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "You must be logged in to buy" }, { status: 401 });
     }
 
-    const { carId, quantity } = await req.json();
+    const { carId, quantity } = (await req.json()) as any;
 
     const car = await prisma.car.findUnique({
       where: { id: carId },
@@ -23,7 +23,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "This car is no longer available" }, { status: 400 });
     }
 
-    const order = await prisma.$transaction(async (tx) => {
+    const order = await prisma.$transaction(async (tx: any) => {
       await tx.car.update({
         where: { id: carId },
         data: { status: "SOLD" },
@@ -48,7 +48,6 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ message: "Order successful!", orderId: order.id }, { status: 201 });
-
   } catch (error) {
     console.error("Checkout error:", error);
     return NextResponse.json({ error: "Something went wrong during checkout" }, { status: 500 });

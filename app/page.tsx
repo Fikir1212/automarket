@@ -1,6 +1,6 @@
-import { formatPrice } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
+import { formatPrice } from "@/lib/format";
 
 export default async function HomePage() {
   const cars = await prisma.car.findMany({
@@ -19,7 +19,7 @@ export default async function HomePage() {
             ፍጹም መኪናዎን ያግኙ
           </h1>
           <p className="text-neutral-300 max-w-xl mb-8 text-lg">
-            በአንድ ቦታ ከታመኑ ነጋዴዎች ጥራት ያላቸውን መኪኖች ይመልከቱ።
+            በአንድ ቦታ ከታመኑ ነጋዴዎች ጥራት ያላቸውን መኪኖች ይመልከቱ። አስተማማኝ ክፍያ፣ የተረጋገጡ ዝርዝሮች።
           </p>
           <Link
             href="#listings"
@@ -33,47 +33,36 @@ export default async function HomePage() {
 
       <div id="listings" className="bg-white rounded-3xl p-8 border border-neutral-200 shadow-sm">
         <h2 className="text-2xl font-bold text-neutral-900 mb-6">ያሉ መኪኖች</h2>
-        
+
         {cars.length === 0 ? (
           <div className="text-center py-12 bg-zinc-50 rounded-xl border border-dashed border-neutral-300">
-            <p className="text-neutral-500 text-lg">No cars available yet. Check back soon!</p>
+            <p className="text-neutral-500 text-lg">እስካሁን የተጨመሩ መኪኖች የሉም</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {cars.map((car) => (
+            {cars.map((car: any) => (
               <div key={car.id} className="group rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col">
                 {car.images?.[0] && (
-                  <img
-                    src={car.images[0]}
-                    alt={car.name}
-                    className="w-full h-48 object-cover"
-                  />
+                  <img src={car.images[0]} alt={car.name} className="w-full h-48 object-cover" />
                 )}
                 <div className="p-6 flex-grow">
-                  <div className="flex justify-between items-start mb-2">
-                    <span className="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded-full uppercase tracking-wider">
-                      {car.dealer.storeName}
-                    </span>
-                  </div>
-                  <h3 className="text-lg font-bold text-neutral-900 mb-1 group-hover:text-amber-600 transition-colors">
+                  <span className="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded-full uppercase tracking-wider">
+                    {car.dealer.storeName}
+                  </span>
+                  <h3 className="text-lg font-bold text-neutral-900 mt-2 mb-1 group-hover:text-amber-600 transition-colors">
                     {car.name}
                   </h3>
                   <p className="text-neutral-500 text-sm">
-                    {car.year} · {car.mileage} km
+                    {car.year} · {car.mileage} ኪሜ
                   </p>
                 </div>
                 <div className="px-6 py-4 bg-zinc-50 border-t border-neutral-100 flex justify-between items-center">
                   <div>
-                    <p className="text-xs text-neutral-400 uppercase font-bold">Price</p>
-                    <p className="text-xl font-bold text-neutral-900">
-                    {formatPrice(car.price)}
-                    </p>
+                    <p className="text-xs text-neutral-400 uppercase font-bold">ዋጋ</p>
+                    <p className="text-xl font-bold text-neutral-900">{formatPrice(car.price)}</p>
                   </div>
-                  <Link
-                    href={`/product/${car.id}`}
-                    className="bg-neutral-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-amber-500 hover:text-neutral-950 transition-colors"
-                  >
-                    View
+                  <Link href={`/product/${car.id}`} className="bg-neutral-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-amber-500 hover:text-neutral-950 transition-colors">
+                    ይመልከቱ
                   </Link>
                 </div>
               </div>

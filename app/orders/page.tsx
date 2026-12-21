@@ -1,7 +1,7 @@
-import { formatPrice } from "@/lib/format";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
+import { formatPrice } from "@/lib/format";
 
 export default async function OrdersPage() {
   const user = await getCurrentUser();
@@ -23,17 +23,17 @@ export default async function OrdersPage() {
 
   return (
     <div className="p-8 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold mb-6 text-slate-900">My Orders</h1>
+      <h1 className="text-3xl font-bold mb-6 text-neutral-900">የእኔ ትዕዛዞች</h1>
 
       {orders.length === 0 ? (
-        <p className="text-slate-500">You haven't bought any cars yet.</p>
+        <p className="text-neutral-500">እስካሁን ምንም አልገዙም።</p>
       ) : (
         <div className="flex flex-col gap-6">
-          {orders.map((order) => (
+          {orders.map((order: any) => (
             <div key={order.id} className="bg-white border rounded-lg shadow-sm p-6">
               <div className="flex justify-between items-center border-b pb-4 mb-4">
                 <div>
-                  <p className="font-bold text-black">Order #{order.id.slice(-6).toUpperCase()}</p>
+                  <p className="font-bold text-black">ትዕዛዝ #{order.id.slice(-6).toUpperCase()}</p>
                   <p className="text-sm text-gray-500">{new Date(order.createdAt).toLocaleDateString()}</p>
                 </div>
                 <div className="text-right">
@@ -43,14 +43,14 @@ export default async function OrdersPage() {
               </div>
 
               <div className="flex flex-col gap-2">
-                {order.orderItems.map((item) => (
+                {order.orderItems.map((item: any) => (
                   <div key={item.id} className="flex justify-between items-center text-sm">
                     <div>
                       <p className="font-semibold text-black">{item.car.name}</p>
-                      <p className="text-gray-500">Sold by: {item.car.dealer.storeName}</p>
+                      <p className="text-gray-500">የተሸጠው በ: {item.car.dealer.storeName}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-gray-600">Qty: {item.quantity}</p>
+                      <p className="text-gray-600">ብዛት: {item.quantity}</p>
                       <p className="font-bold text-black">{formatPrice(item.price)}</p>
                     </div>
                   </div>
