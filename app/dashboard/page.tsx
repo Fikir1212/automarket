@@ -35,7 +35,7 @@ export default async function DashboardPage() {
             የነጋዴ ዳሽቦርድ
           </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold mb-3 sm:mb-4">
-            እንኳን በደህና ተመለሱ,{dealer.storeName}
+            እንኳን በደህና ተመለሱ፣ {dealer.storeName}
           </h1>
           <p className="text-sm sm:text-base lg:text-lg text-neutral-300 max-w-xl mb-5 sm:mb-8">
             የመኪና ዝርዝሮችዎን ያስተዳድሩ 
@@ -58,28 +58,55 @@ export default async function DashboardPage() {
             <p className="text-neutral-500 text-sm sm:text-base">እስካሁን ምንም መኪና አልመዘገቡም።</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {dealer.cars.map((car: any) => (
-              <div key={car.id} className="rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-lg transition-all">
-                {car.images?.[0] && (
-                  <img src={car.images[0]} alt={car.name} className="w-full h-36 sm:h-40 object-cover" />
-                )}
-                <div className="p-4 sm:p-6">
-                  <h4 className="text-base sm:text-lg font-bold text-neutral-900 mb-1">{car.name}</h4>
-                  <p className="text-neutral-500 text-xs sm:text-sm mb-3 sm:mb-4">{car.year} · {car.mileage} ኪሜ</p>
-                  <div className="flex justify-between items-end mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-neutral-100">
-                    <div>
-                      <p className="text-[10px] sm:text-xs text-neutral-400 uppercase font-bold">ዋጋ</p>
-                      <p className="text-base sm:text-xl font-bold text-neutral-900">{formatPrice(car.price)}</p>
+          <>
+            {/* MOBILE: Horizontal scroll */}
+            <div className="flex gap-4 overflow-x-auto pb-4 snap-x md:hidden">
+              {dealer.cars.map((car: any) => (
+                <div key={car.id} className="min-w-[260px] max-w-[260px] snap-start rounded-2xl border border-neutral-200 overflow-hidden bg-white shrink-0">
+                  {car.images?.[0] && (
+                    <img src={car.images[0]} alt={car.name} className="w-full h-36 object-cover" />
+                  )}
+                  <div className="p-4">
+                    <h4 className="text-base font-bold text-neutral-900 mb-1">{car.name}</h4>
+                    <p className="text-neutral-500 text-xs mb-3">{car.year} · {car.mileage} ኪሜ</p>
+                    <div className="flex justify-between items-end mt-3 pt-3 border-t border-neutral-100">
+                      <div>
+                        <p className="text-[10px] text-neutral-400 uppercase font-bold">ዋጋ</p>
+                        <p className="text-base font-bold text-neutral-900">{formatPrice(car.price)}</p>
+                      </div>
+                      <span className={`text-[10px] font-bold px-2 py-1 rounded-full ${car.status === "AVAILABLE" ? "bg-amber-100 text-amber-800" : "bg-red-100 text-red-700"}`}>
+                        {car.status === "AVAILABLE" ? "ይገኛል" : "ተሽጧል"}
+                      </span>
                     </div>
-                    <span className={`text-[10px] sm:text-xs font-bold px-2 py-1 rounded-full ${car.status === "AVAILABLE" ? "bg-amber-100 text-amber-800" : "bg-red-100 text-red-700"}`}>
-                      {car.status === "AVAILABLE" ? "ይገኛል" : "ተሽጧል"}
-                    </span>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+
+            {/* DESKTOP: Grid */}
+            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {dealer.cars.map((car: any) => (
+                <div key={car.id} className="rounded-2xl border border-neutral-200 overflow-hidden hover:shadow-lg transition-all bg-white">
+                  {car.images?.[0] && (
+                    <img src={car.images[0]} alt={car.name} className="w-full h-40 object-cover" />
+                  )}
+                  <div className="p-6">
+                    <h4 className="text-lg font-bold text-neutral-900 mb-1">{car.name}</h4>
+                    <p className="text-neutral-500 text-sm mb-4">{car.year} · {car.mileage} ኪሜ</p>
+                    <div className="flex justify-between items-end mt-4 pt-4 border-t border-neutral-100">
+                      <div>
+                        <p className="text-xs text-neutral-400 uppercase font-bold">ዋጋ</p>
+                        <p className="text-xl font-bold text-neutral-900">{formatPrice(car.price)}</p>
+                      </div>
+                      <span className={`text-xs font-bold px-2 py-1 rounded-full ${car.status === "AVAILABLE" ? "bg-amber-100 text-amber-800" : "bg-red-100 text-red-700"}`}>
+                        {car.status === "AVAILABLE" ? "ይገኛል" : "ተሽጧል"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </div>
     </div>
