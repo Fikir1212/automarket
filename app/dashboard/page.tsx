@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/format";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
@@ -33,7 +34,7 @@ export default async function DashboardPage() {
             Dealer Dashboard
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">
-            Welcome back, {dealer.storeName}
+            እንኳን በደህና መጡ, {dealer.storeName}
           </h1>
           <p className="text-neutral-300 max-w-xl mb-8 text-lg">
             Manage your car listings and track your inventory.
@@ -42,14 +43,14 @@ export default async function DashboardPage() {
             href="/dashboard/products"
             className="inline-block bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold py-3 px-8 rounded-xl transition-all shadow-lg"
           >
-            + Add New Car
+           + አዲስ መኪና ጨምር
           </Link>
         </div>
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-amber-500 opacity-20 blur-3xl"></div>
       </div>
 
       <div className="bg-white rounded-3xl p-8 border border-neutral-200 shadow-sm">
-        <h2 className="text-2xl font-bold text-neutral-900 mb-6">Your Cars</h2>
+        <h2 className="text-2xl font-bold text-neutral-900 mb-6">የእርስዎ መኪኖች</h2>
         {dealer.cars.length === 0 ? (
           <div className="text-center py-12 bg-zinc-50 rounded-xl border border-dashed border-neutral-300">
             <p className="text-neutral-500">You haven't listed any cars yet.</p>
@@ -71,7 +72,7 @@ export default async function DashboardPage() {
                   <div className="flex justify-between items-end mt-4 pt-4 border-t border-neutral-100">
                     <div>
                       <p className="text-xs text-neutral-400 uppercase font-bold">Price</p>
-                      <p className="text-xl font-bold text-neutral-900">ETB{(car.price / 100).toFixed(2)}</p>
+                      <p className="text-xl font-bold text-neutral-900">{formatPrice(car.price)}</p>
                     </div>
                     <span className={`text-xs font-bold px-2 py-1 rounded-full ${car.status === "AVAILABLE" ? "bg-amber-100 text-amber-800" : "bg-red-100 text-red-700"}`}>
                       {car.status}

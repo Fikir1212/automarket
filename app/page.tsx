@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 
@@ -12,27 +13,26 @@ export default async function HomePage() {
       <div className="bg-gradient-to-r from-neutral-900 to-neutral-800 rounded-3xl p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
         <div className="relative z-10">
           <span className="text-amber-400 font-semibold tracking-wider text-sm uppercase mb-2 block">
-            Welcome to the Marketplace
+            ወደ ገበያው እንኳን በደህና መጡ
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">
-            Find Your Perfect Car
+            ፍጹም መኪናዎን ያግኙ
           </h1>
           <p className="text-neutral-300 max-w-xl mb-8 text-lg">
-            Browse quality cars from trusted dealers all in one place.
-            Secure checkout, verified listings.
+            በአንድ ቦታ ከታመኑ ነጋዴዎች ጥራት ያላቸውን መኪኖች ይመልከቱ።
           </p>
           <Link
             href="#listings"
             className="inline-block bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold py-3 px-8 rounded-xl transition-all shadow-lg"
           >
-            Browse Cars
+            መኪኖችን ይመልከቱ
           </Link>
         </div>
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-amber-500 opacity-20 blur-3xl"></div>
       </div>
 
       <div id="listings" className="bg-white rounded-3xl p-8 border border-neutral-200 shadow-sm">
-        <h2 className="text-2xl font-bold text-neutral-900 mb-6">Available Cars</h2>
+        <h2 className="text-2xl font-bold text-neutral-900 mb-6">ያሉ መኪኖች</h2>
         
         {cars.length === 0 ? (
           <div className="text-center py-12 bg-zinc-50 rounded-xl border border-dashed border-neutral-300">
@@ -66,7 +66,7 @@ export default async function HomePage() {
                   <div>
                     <p className="text-xs text-neutral-400 uppercase font-bold">Price</p>
                     <p className="text-xl font-bold text-neutral-900">
-                      ${(car.price / 100).toFixed(2)}
+                    {formatPrice(car.price)}
                     </p>
                   </div>
                   <Link

@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -73,7 +74,7 @@ export default async function CarPage({ params }: { params: Promise<{ id: string
         {/* RIGHT: Price + Contact Dealer */}
         <div className="w-full lg:w-80 bg-zinc-50 p-6 rounded-xl border border-neutral-200 h-fit">
           <p className="text-4xl font-extrabold text-neutral-900 mb-6">
-            ${(car.price / 100).toFixed(2)}
+            {formatPrice(car.price)}
           </p>
 
           <div className="bg-white p-4 rounded-lg border border-neutral-200 mb-4">

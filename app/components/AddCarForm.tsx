@@ -87,7 +87,7 @@ export default function AddCarForm() {
       <textarea placeholder="Description" value={description} onChange={(e) => setDescription(e.target.value)} className="border p-2 rounded text-black" />
 
       <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-neutral-300 rounded-lg cursor-pointer bg-zinc-50 hover:bg-zinc-100 transition">
-        <span className="text-neutral-500 text-sm">Select images to upload up to 3 images</span>
+        <span className="text-neutral-500 text-sm">አንዴ ሶስት ምስሎችን ይጫኑ (click three image at once)</span>
         <span className="text-amber-600 font-semibold mt-1">Browse Files</span>
         <input type="file" accept="image/*" multiple onChange={handleFileChange} className="hidden" />
       </label>

@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/format";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
@@ -36,7 +37,7 @@ export default async function OrdersPage() {
                   <p className="text-sm text-gray-500">{new Date(order.createdAt).toLocaleDateString()}</p>
                 </div>
                 <div className="text-right">
-                  <p className="font-bold text-black text-lg">${(order.total / 100).toFixed(2)}</p>
+                  <p className="font-bold text-black text-lg">{formatPrice(order.total)}</p>
                   <p className="text-sm text-green-600 font-bold">{order.status}</p>
                 </div>
               </div>
@@ -50,7 +51,7 @@ export default async function OrdersPage() {
                     </div>
                     <div className="text-right">
                       <p className="text-gray-600">Qty: {item.quantity}</p>
-                      <p className="font-bold text-black">${(item.price / 100).toFixed(2)}</p>
+                      <p className="font-bold text-black">{formatPrice(item.price)}</p>
                     </div>
                   </div>
                 ))}

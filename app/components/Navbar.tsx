@@ -16,8 +16,8 @@ export default async function Navbar() {
             {user ? (
               <>
                 <span className="text-sm text-neutral-400 hidden sm:block">{user.email}</span>
-                <Link href="/orders" className="text-sm font-medium text-neutral-200 hover:text-amber-400 transition">My Orders</Link>
-                <Link href="/dashboard" className="text-sm font-medium text-neutral-200 hover:text-amber-400 transition">Dashboard</Link>
+                <Link href="/orders" className="text-sm font-medium text-neutral-200 hover:text-amber-400 transition">የእኔ ትዕዛዞች</Link>
+                <Link href="/dashboard" className="text-sm font-medium text-neutral-200 hover:text-amber-400 transition">መኪናዎን ይሽጡ</Link>
                 <form action="/api/logout" method="POST">
                   <button type="submit" className="text-sm font-medium text-red-400 hover:text-red-300 bg-red-950/50 px-4 py-2 rounded-lg transition">
                     Log Out
