@@ -31,6 +31,7 @@ model Dealer {
   storeName   String   @unique
   description String?
    phone       String? 
+   location    String?
   status      String   @default("PENDING")
   createdAt   DateTime @default(now())
 
@@ -50,6 +51,7 @@ model Car {
   description String?
   images    String[]
   status      String   @default("AVAILABLE")
+  soldAt       DateTime?
   createdAt   DateTime @default(now())
 
   dealer      Dealer   @relation(fields: [dealerId], references: [id])

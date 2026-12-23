@@ -1,3 +1,4 @@
+import { timeAgo } from "@/lib/timeAgo";
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -38,6 +39,9 @@ export default async function CarPage({ params }: { params: Promise<{ id: string
             {car.dealer.storeName}
           </span>
           <h1 className="text-3xl font-extrabold text-neutral-900 mt-2 mb-4">{car.name}</h1>
+          <p className="text-neutral-500 text-sm mb-4">
+              {timeAgo(car.createdAt)}
+              </p>
           <p className="text-neutral-600 mb-6">{car.description || "መግለጫ አልተሰጠም።"}</p>
 
           <div className="border-t border-neutral-200 pt-4 grid grid-cols-2 gap-4">

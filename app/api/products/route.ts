@@ -15,6 +15,13 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "You must be a dealer first" }, { status: 403 });
     }
 
+    if (dealer.status !== "APPROVED") {
+      return NextResponse.json(
+        { error: "Your dealership is pending approval" },
+        { status: 403 }
+      );
+    }
+
     const { name, brand, model, year, mileage, price, description, images } = await req.json();
 
     const car = await prisma.car.create({

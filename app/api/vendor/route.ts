@@ -7,7 +7,7 @@ export async function POST(req: Request) {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const { storeName, description, phone } = await req.json();
+    const { storeName, description, phone, location } = await req.json();
 
     const existingDealer = await prisma.dealer.findUnique({
       where: { userId: user.id },
@@ -23,16 +23,14 @@ export async function POST(req: Request) {
         storeName,
         description,
         phone,
-        status: "APPROVED",
+        location,
+        status: "PENDING", // <-- NOT approved yet
       },
     });
 
-    await prisma.user.update({
-      where: { id: user.id },
-      data: { role: "DEALER" },
-    });
+    // Do NOT change user role to DEALER here — only admin approval does that
 
-    return NextResponse.json({ message: "Dealership created!", dealer }, { status: 201 });
+    return NextResponse.json({ message: "Dealership request submitted!", dealer }, { status: 201 });
   } catch (error) {
     console.error(error);
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });

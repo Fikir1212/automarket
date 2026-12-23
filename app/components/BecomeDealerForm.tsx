@@ -7,6 +7,7 @@ export default function BecomeDealerForm() {
   const [storeName, setStoreName] = useState("");
   const [description, setDescription] = useState("");
   const [phone, setPhone] = useState("");
+  const [location, setLocation] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -19,7 +20,7 @@ export default function BecomeDealerForm() {
     const res = await fetch("/api/vendor", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ storeName, description, phone }),
+      body: JSON.stringify({ storeName, description, phone, location }),
     });
 
     if (res.ok) {
@@ -36,32 +37,40 @@ export default function BecomeDealerForm() {
       {error && <p className="text-red-500 text-sm">{error}</p>}
       <input
         type="text"
-        placeholder="Dealership Name"
+        placeholder="የንግድ ስም"
         value={storeName}
         onChange={(e) => setStoreName(e.target.value)}
         required
-        className="border p-2 rounded text-black"
+        className="border border-white/20 bg-black/40 p-2 rounded text-white"
       />
       <input
         type="text"
-        placeholder="Phone Number (e.g., +251 911 123 456)"
+        placeholder="ስልክ ቁጥር"
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
         required
-        className="border p-2 rounded text-black"
+        className="border border-white/20 bg-black/40 p-2 rounded text-white"
+      />
+      <input
+        type="text"
+        placeholder="አድራሻ (Location)"
+        value={location}
+        onChange={(e) => setLocation(e.target.value)}
+        required
+        className="border border-white/20 bg-black/40 p-2 rounded text-white"
       />
       <textarea
-        placeholder="Description (optional)"
+        placeholder="መግለጫ (optional)"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
-        className="border p-2 rounded text-black"
+        className="border border-white/20 bg-black/40 p-2 rounded text-white"
       />
       <button
         type="submit"
         disabled={loading}
-        className="bg-amber-500 text-neutral-950 font-bold p-2 rounded hover:bg-amber-400"
+        className="bg-[#C6F432] text-black font-bold p-2 rounded hover:bg-[#d4ff4d]"
       >
-        {loading ? "Creating..." : "Create Dealership"}
+        {loading ? "እየተልኩ..." : "ነጋዴ ለመሆን ያመልክቱ"}
       </button>
     </form>
   );
