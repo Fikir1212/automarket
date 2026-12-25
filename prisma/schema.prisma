@@ -23,6 +23,7 @@ model User {
   
   dealer        Dealer?
   orders        Order[]
+  reviews   Review[]
 }
 
 model Dealer {
@@ -37,6 +38,7 @@ model Dealer {
 
   user        User     @relation(fields: [userId], references: [id])
   cars        Car[]
+  reviews   Review[]
 }
 
 model Car {
@@ -78,4 +80,17 @@ model OrderItem {
 
   order     Order    @relation(fields: [orderId], references: [id])
   car       Car      @relation(fields: [carId], references: [id])
+}
+model Review {
+  id        String   @id @default(cuid())
+  dealerId  String
+  userId    String
+  rating    Int      // 1 to 5
+  comment   String?
+  createdAt DateTime @default(now())
+
+  dealer    Dealer   @relation(fields: [dealerId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([dealerId, userId]) // One review per user per dealer
 }
